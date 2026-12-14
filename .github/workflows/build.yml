@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m"
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +25,7 @@ jobs:
           gradle-version: '8.4'
 
       - name: Build Debug & Release APK
-        run: gradle assembleDebug assembleRelease
+        run: gradle assembleDebug assembleRelease --no-daemon --stacktrace
 
       - name: Generate Signed APK (Self-Signed for Direct Install)
         run: |
